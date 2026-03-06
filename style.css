@@ -407,44 +407,95 @@ a:hover {
   height: 20px;
 }
 
-/* ─── Skills ─── */
+/* ─── Skills / Proficiency Bars ─── */
 
-.skills-grid {
+.proficiency-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 3rem;
 }
 
-.skill-category {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.75rem;
-  transition: border-color var(--transition);
-}
-
-.skill-category:hover {
-  border-color: var(--accent);
-}
-
-.skill-category h3 {
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 1rem;
-}
-
-.skill-category ul {
-  list-style: none;
+.proficiency-item {
   display: flex;
   flex-direction: column;
   gap: .5rem;
 }
 
-.skill-category li {
-  color: var(--text-muted);
-  font-size: .9rem;
+.proficiency-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.proficiency-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+.proficiency-badge {
+  font-size: .7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: .2rem .6rem;
+  border-radius: 100px;
+}
+
+.proficiency-badge.expert {
+  color: #34d399;
+  background: rgba(52, 211, 153, .12);
+}
+
+.proficiency-badge.advanced {
+  color: #60a5fa;
+  background: rgba(96, 165, 250, .12);
+}
+
+.proficiency-badge.intermediate {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, .12);
+}
+
+.proficiency-badge.beginner {
+  color: #f87171;
+  background: rgba(248, 113, 113, .12);
+}
+
+.proficiency-track {
+  height: 8px;
+  background: var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.proficiency-fill {
+  height: 100%;
+  width: var(--fill);
+  border-radius: 100px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(.22, 1, .36, 1);
+}
+
+.proficiency-fill.animate {
+  transform: scaleX(1);
+}
+
+.proficiency-fill.expert {
+  background: linear-gradient(90deg, #34d399, #10b981);
+}
+
+.proficiency-fill.advanced {
+  background: linear-gradient(90deg, #60a5fa, #3b82f6);
+}
+
+.proficiency-fill.intermediate {
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+}
+
+.proficiency-fill.beginner {
+  background: linear-gradient(90deg, #f87171, #ef4444);
 }
 
 /* ─── Contact ─── */
@@ -521,8 +572,9 @@ a:hover {
 /* ─── Responsive ─── */
 
 @media (max-width: 900px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .proficiency-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .about-grid {
@@ -575,8 +627,8 @@ a:hover {
     padding: 5rem 1.25rem;
   }
 
-  .skills-grid {
-    grid-template-columns: 1fr;
+  .proficiency-grid {
+    gap: 1rem;
   }
 
   .hero {

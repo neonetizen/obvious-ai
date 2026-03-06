@@ -26,7 +26,7 @@
 
   // Scroll reveal for sections
   const revealElements = document.querySelectorAll(
-    '.section-heading, .about-text, .about-image-wrapper, .project-card, .skill-category, .contact-text, .contact-socials, .contact-container .btn'
+    '.section-heading, .about-text, .about-image-wrapper, .project-card, .proficiency-item, .contact-text, .contact-socials, .contact-container .btn'
   );
 
   revealElements.forEach(el => el.classList.add('reveal'));
@@ -45,13 +45,32 @@
 
   revealElements.forEach(el => observer.observe(el));
 
-  // Stagger project cards and skill categories
+  // Stagger project cards
   document.querySelectorAll('.project-card').forEach((card, i) => {
     card.style.transitionDelay = `${i * 0.1}s`;
   });
 
-  document.querySelectorAll('.skill-category').forEach((cat, i) => {
-    cat.style.transitionDelay = `${i * 0.08}s`;
+  // Stagger proficiency items
+  document.querySelectorAll('.proficiency-item').forEach((item, i) => {
+    item.style.transitionDelay = `${i * 0.06}s`;
+  });
+
+  // Animate proficiency bars when they scroll into view
+  const barObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const fill = entry.target.querySelector('.proficiency-fill');
+          if (fill) fill.classList.add('animate');
+          barObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  document.querySelectorAll('.proficiency-item').forEach(item => {
+    barObserver.observe(item);
   });
 
   // Active nav link highlight on scroll
