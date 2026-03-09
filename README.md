@@ -1,3 +1,6 @@
+### Note:
+This repo was used to demonstrate an AI generated website with bad prompting
+
 # Portfolio Website
 
 A minimal, modern personal portfolio built with vanilla HTML, CSS, and JavaScript.
